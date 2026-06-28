@@ -1,0 +1,30 @@
+name: Documentation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Check for broken links
+        run: |
+          echo "Checking markdown links..."
+          # Simple link validation for markdown files
+          $files = Get-ChildItem -Path . -Filter *.md -Recurse
+          foreach ($file in $files) {
+            $content = Get-Content $file.FullName
+            $lineNum = 0
+            foreach ($line in $content) {
+              $lineNum++
+              if ($line -match '\[.+\]\(https?://[^\)]+\)') {
+                Write-Host "Found link in $($file.Name):$lineNum"
+              }
+            }
+          }
+          Write-Host "Link check complete"

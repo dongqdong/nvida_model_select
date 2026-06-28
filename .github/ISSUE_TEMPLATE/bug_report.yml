@@ -1,0 +1,39 @@
+name: Bug Report
+description: 报告文档中的错误或过时信息
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 问题描述
+        请详细描述您发现的问题。
+  - type: dropdown
+    id: data-type
+    attributes:
+      label: 问题类型
+      options:
+        - 模型信息错误
+        - 链接失效
+        - 信息过时
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期内容
+      description: 正确的信息应该是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 数据来源
+      description: 请提供官方来源链接
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: 补充信息

@@ -1,0 +1,27 @@
+name: Feature Request
+description: 提出新功能建议或新增模型推荐
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 功能建议
+        请描述您建议的功能或新增内容。
+  - type: textarea
+    id: description
+    attributes:
+      label: 描述
+      description: 详细说明您的建议
+    validations:
+      required: true
+  - type: textarea
+    id: model-info
+    attributes:
+      label: 模型信息
+      description: |
+        模型名称：
+        提供商：
+        官方链接：
+        核心优势：
+        是否提供 Free Endpoint：
